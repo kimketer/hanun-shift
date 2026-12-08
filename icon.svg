@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0b4fb3"/>
+  <rect x="96" y="120" width="320" height="288" rx="28" fill="#ffffff"/>
+  <rect x="96" y="120" width="320" height="72" rx="28" fill="#c00000"/>
+  <rect x="96" y="164" width="320" height="28" fill="#c00000"/>
+  <rect x="150" y="84" width="28" height="64" rx="12" fill="#ffffff"/>
+  <rect x="334" y="84" width="28" height="64" rx="12" fill="#ffffff"/>
+  <text x="256" y="350" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="128" font-weight="800" text-anchor="middle" fill="#111111">야</text>
+</svg>
