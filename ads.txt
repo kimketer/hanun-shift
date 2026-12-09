@@ -1,0 +1,5 @@
+# ads.txt 틀 — 지금은 광고를 쓰지 않으므로 모두 주석이다.
+# 게시자 ID(pub-…)는 구글 애드센스 승인 뒤 대표님이 알려 주면 한 줄로 채운다. 임의로 넣지 말 것.
+# 주의: ads.txt 는 '도메인 맨 위'(https://도메인/ads.txt)에서만 읽힌다. 지금 주소처럼 하위 폴더(…/hanun-shift/)에서는 효력이 없다.
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

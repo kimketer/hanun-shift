@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.hanunshift.app",
+      "sha256_cert_fingerprints": [
+        "A9:F2:40:CC:85:EE:CC:5B:CA:25:8A:C0:32:F2:0C:48:EB:D5:27:8B:26:57:86:56:F6:F4:E2:D9:F1:87:0B:49"
+      ]
+    }
+  }
+]
