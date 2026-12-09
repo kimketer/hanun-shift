@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#0b4fb3"/>
-  <rect x="96" y="120" width="320" height="288" rx="28" fill="#ffffff"/>
-  <rect x="96" y="120" width="320" height="72" rx="28" fill="#c00000"/>
-  <rect x="96" y="164" width="320" height="28" fill="#c00000"/>
-  <rect x="150" y="84" width="28" height="64" rx="12" fill="#ffffff"/>
-  <rect x="334" y="84" width="28" height="64" rx="12" fill="#ffffff"/>
-  <text x="256" y="350" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="128" font-weight="800" text-anchor="middle" fill="#111111">야</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#0b4fb3"/>
+  <g id="art">
+    <rect x="18" y="24" width="64" height="58" rx="8" fill="#fff"/>
+    <rect x="18" y="24" width="64" height="15" rx="8" fill="#e23b3b"/>
+    <rect x="18" y="32" width="64" height="7" fill="#e23b3b"/>
+    <rect x="30" y="17" width="6" height="14" rx="3" fill="#fff"/>
+    <rect x="64" y="17" width="6" height="14" rx="3" fill="#fff"/>
+    <circle cx="38" cy="60" r="11" fill="#f5b400"/>
+    <path d="M68 49a12 12 0 1 0 0 23a9 9 0 1 1 0-23z" fill="#111"/>
+  </g>
 </svg>
