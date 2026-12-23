@@ -42,7 +42,7 @@
 </ul>
 
 <h2>4. 외부 연결</h2>
-<p>앱은 글꼴과 화면을 앱 안에 담고 있습니다. '날씨'를 켜지 않으면 사용 중 외부 서버에 접속하지 않습니다. 이용자가 시·군·구를 골라 날씨를 켜면, 앱은 그 시·군·구의 중심 좌표를 날씨 서비스 Open-Meteo(open-meteo.com)에 보내 예보를 받습니다. 휴대폰의 위치(GPS)는 쓰지 않으며 근무·일정·급여 정보는 보내지 않습니다. 접속할 때 IP 주소와 요청한 좌표가 Open-Meteo 의 서버 로그에 남을 수 있고, Open-Meteo 는 로그를 90일 뒤 삭제하며 제3자에게 제공하지 않는다고 밝히고 있습니다(<a href="https://open-meteo.com/en/terms" rel="noopener">https://open-meteo.com/en/terms</a>). 설정의 '날씨 끄기'로 언제든 멈출 수 있습니다. 앱 파일은 웹사이트(GitHub Pages)에서 내려받으며, 이때 호스팅 사업자가 접속 기록(IP 등)을 처리할 수 있습니다. 이 기록은 앱 개발자가 수집하지 않습니다.</p>
+<p>앱은 글꼴과 화면을 앱 안에 담고 있습니다. '날씨'를 켜지 않으면 사용 중 외부 서버에 접속하지 않습니다. 근무를 등록하면 앱은 휴대폰의 대략적인 위치를 써도 되는지 묻습니다. 허용하면 위치는 휴대폰 안에서 가장 가까운 시·군·구를 찾는 데만 쓰고, 좌표는 저장하거나 보내지 않습니다. 거부하면 이용자가 시·군·구를 직접 고를 수 있고, 회사·집이 멀 때는 허용한 뒤에도 지역을 바꿀 수 있습니다. 앱은 그렇게 정한 시·군·구의 중심 좌표만 날씨 서비스 Open-Meteo(open-meteo.com)에 보내 예보를 받으며, 근무·일정·급여 정보는 보내지 않습니다. 접속할 때 IP 주소와 요청한 좌표가 Open-Meteo 의 서버 로그에 남을 수 있고, Open-Meteo 는 로그를 90일 뒤 삭제하며 제3자에게 제공하지 않는다고 밝히고 있습니다(<a href="https://open-meteo.com/en/terms" rel="noopener">https://open-meteo.com/en/terms</a>). 설정의 '날씨 끄기'로 언제든 멈출 수 있습니다. 앱 파일은 웹사이트(GitHub Pages)에서 내려받으며, 이때 호스팅 사업자가 접속 기록(IP 등)을 처리할 수 있습니다. 이 기록은 앱 개발자가 수집하지 않습니다.</p>
 
 <h2>5. 광고 (향후)</h2>
 <p>현재 광고는 없습니다. 앞으로 광고(Google AdSense 또는 AdMob)를 표시하게 되면, <strong>광고가 나타나기 전에 이 방침을 먼저 고쳐 알리고</strong>, 법이 요구하는 지역에서는 동의를 먼저 받습니다. 그 경우 Google은 쿠키나 광고 식별자(광고 ID)를 사용해 광고를 보여 주고 성과를 측정할 수 있습니다. 맞춤 광고는 언제든 끌 수 있습니다.</p>
@@ -83,7 +83,7 @@
 </ul>
 
 <h2>4. Network access</h2>
-<p>The app bundles its fonts and screens. Unless you turn on Weather, it does not contact other servers while you use it. If you pick a district to turn on Weather, the app sends the centre coordinates of that district to the weather service Open-Meteo (open-meteo.com) to get the forecast. Your phone's location (GPS) is not used, and shift, event and pay information is not sent. Your IP address and the requested coordinates may appear in Open-Meteo's server logs; Open-Meteo states that logs are deleted after 90 days and not shared with third parties (<a href="https://open-meteo.com/en/terms" rel="noopener">https://open-meteo.com/en/terms</a>). You can stop this at any time with 'Turn weather off' in Settings. The app files are downloaded from a website (GitHub Pages); the hosting provider may process connection logs (such as IP addresses). The app developer does not collect these logs.</p>
+<p>The app bundles its fonts and screens. Unless you turn on Weather, it does not contact other servers while you use it. After you register your shifts, the app asks whether it may use your phone's approximate location. If you allow it, the location is used only on your phone to find the nearest district; the coordinates are not stored or sent. If you refuse, you can pick a district yourself, and you can also change it later if work and home are far apart. The app sends only the centre coordinates of that district to the weather service Open-Meteo (open-meteo.com) to get the forecast, and shift, event and pay information is not sent. Your IP address and the requested coordinates may appear in Open-Meteo's server logs; Open-Meteo states that logs are deleted after 90 days and not shared with third parties (<a href="https://open-meteo.com/en/terms" rel="noopener">https://open-meteo.com/en/terms</a>). You can stop this at any time with 'Turn weather off' in Settings. The app files are downloaded from a website (GitHub Pages); the hosting provider may process connection logs (such as IP addresses). The app developer does not collect these logs.</p>
 
 <h2>5. Advertising (in the future)</h2>
 <p>There are no ads today. If we later show ads (Google AdSense or AdMob), <strong>we will update this policy before any ad appears</strong> and ask for consent where the law requires it. In that case Google may use cookies or an advertising ID to serve ads and measure performance. You can turn off personalized ads at any time.</p>
@@ -124,7 +124,7 @@
 </ul>
 
 <h2>4. 网络访问</h2>
-<p>应用已内置字体和界面。未开启“天气”时，使用中不会连接其他服务器。当您选择市·郡·区开启天气后，应用会把该地区的中心坐标发送给天气服务 Open-Meteo（open-meteo.com）以获取预报。不使用手机定位（GPS），也不发送排班、日程和工资信息。您的 IP 地址和请求的坐标可能记录在 Open-Meteo 的服务器日志中；Open-Meteo 声明日志在 90 天后删除且不向第三方提供（<a href="https://open-meteo.com/en/terms" rel="noopener">https://open-meteo.com/en/terms</a>）。可随时在设置中“关闭天气”。应用文件从网站（GitHub Pages）下载，托管服务商可能处理连接日志（如 IP 地址）。应用开发者不收集这些日志。</p>
+<p>应用已内置字体和界面。未开启“天气”时，使用中不会连接其他服务器。登记排班后，应用会询问是否可以使用手机的大致位置。若允许，定位只在手机上用于查找最近的市·郡·区，坐标不会保存或发送。若拒绝，您可以自行选择市·郡·区；公司与家较远时也可以更改地区。应用只把该地区的中心坐标发送给天气服务 Open-Meteo（open-meteo.com）以获取预报，也不发送排班、日程和工资信息。您的 IP 地址和请求的坐标可能记录在 Open-Meteo 的服务器日志中；Open-Meteo 声明日志在 90 天后删除且不向第三方提供（<a href="https://open-meteo.com/en/terms" rel="noopener">https://open-meteo.com/en/terms</a>）。可随时在设置中“关闭天气”。应用文件从网站（GitHub Pages）下载，托管服务商可能处理连接日志（如 IP 地址）。应用开发者不收集这些日志。</p>
 
 <h2>5. 广告（未来）</h2>
 <p>目前没有广告。如果将来显示广告（Google AdSense 或 AdMob），<strong>我们会在广告出现之前先更新本政策</strong>，并在法律要求的地区先征得同意。届时 Google 可能使用 Cookie 或广告 ID 来投放广告并衡量效果。您可以随时关闭个性化广告。</p>
