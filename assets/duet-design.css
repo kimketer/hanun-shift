@@ -1,0 +1,54 @@
+/* 근무첵 디자인 다듬기 (Figma 샘플 A안·B안, 2026-12-23)
+   - 기본 테마 = A안(밝게): 근무를 색으로 구분, 굵은 검은 테두리 대신 얇은 선
+   - 다크 테마 = B안(어둡게): 야간 근무 때 눈부심 줄임
+   - 큰 글씨·큰 칸 유지(칸 80px, 근무 글자 24px). 고대비 테마는 건드리지 않음.
+   - 원본 CSS 뒤에 불러오는 덧씌우기 파일. 이 파일과 index.html 링크 한 줄만 지우면 원래대로 돌아감. */
+
+:root[data-theme=basic]{
+  --bg:#ffffff!important;--surface:#f4f1ea!important;--text:#1f2328!important;--muted:#5b6168!important;
+  --border:#cfc8ba!important;--primary:#1f4e8c!important;--on-primary:#ffffff!important;--focus:#1f4e8c!important;
+  --sat:#1e5bb8!important;--sun:#c62828!important;
+  --night-bg:#25407a!important;--night-text:#ffffff!important;--off-bg:#fbe1de!important;--off-text:#b3261e!important;
+  --page:#f4f1ea;--tint:#e6edf7;--day-bg:#ffe7a1;--day-text:#5c4100;
+}
+:root[data-theme=dark]{
+  --bg:#1a2129!important;--surface:#0f1419!important;--text:#f2f4f6!important;--muted:#a9b1ba!important;
+  --border:#38424d!important;--primary:#8db8ff!important;--on-primary:#0f1419!important;--focus:#8db8ff!important;
+  --sat:#8db8ff!important;--sun:#ff8a80!important;
+  --night-bg:#5b79c2!important;--night-text:#ffffff!important;--off-bg:#4a2427!important;--off-text:#ff9c94!important;
+  --page:#0f1419;--tint:#1f2e45;--day-bg:#f2c94c;--day-text:#2a1f00;
+}
+:root:is([data-theme=basic],[data-theme=dark]) body,
+:root:is([data-theme=basic],[data-theme=dark]) .tabs{background:var(--page)}
+
+/* 근무 칩: 색으로 구분 (기본·다크) */
+:root:is([data-theme=basic],[data-theme=dark]) .badge[data-shift]{border-radius:.4em}
+:root:is([data-theme=basic],[data-theme=dark]) .badge[data-shift=day]{background:var(--day-bg);color:var(--day-text);border-color:var(--day-bg)}
+:root:is([data-theme=basic],[data-theme=dark]) .badge[data-shift=night]{border-color:var(--night-bg)}
+
+/* 아래는 고대비 테마를 뺀 모든 테마에 적용: 테두리를 얇게, 모서리를 둥글게 */
+:root:not([data-contrast=high]) .btn{border-width:1px;border-radius:.8rem}
+:root:not([data-contrast=high]) .monthbar>.btn{border-radius:999px;min-width:3rem}
+:root:not([data-contrast=high]) .monthbar+.row .btn{min-height:2.75rem;border-radius:999px;border-color:transparent;background:var(--tint,var(--surface));color:var(--primary);font-weight:800}
+
+/* 달력 */
+:root:not([data-contrast=high]) .grid{margin:.5rem -4px 0;border:1px solid var(--border);border-radius:1.1rem;overflow:hidden;background:var(--bg)}
+:root:not([data-contrast=high]) .dow{border-right:0;background:transparent}
+:root:not([data-contrast=high]) .cell{min-height:5rem;border-right:0;padding:.3rem .1rem;gap:.2rem}
+:root:not([data-contrast=high]) .cell.blank{background:transparent}
+:root:not([data-contrast=high]) .cell .dnum{align-self:center;font-size:.9375em}
+:root:not([data-contrast=high]) .cell .badge{font-size:min(1.5em,24px);min-width:min(1.85em,100%);padding:.1em .15em}
+:root:not([data-contrast=high]) .cell.today-cell{outline:3px solid var(--primary);outline-offset:-3px;border-radius:.75rem;background:var(--tint,var(--surface))}
+:root:not([data-contrast=high]) .cell.today-cell .dnum{color:var(--primary);font-weight:900}
+
+/* 오늘·메모·날씨 카드 */
+:root:not([data-contrast=high]) .today{border:2px solid var(--primary);border-radius:1.1rem;background:var(--bg);padding:14px 16px;margin-top:.75rem}
+:root:not([data-contrast=high]) .today .big{border-radius:.3em;padding:.05em .2em}
+:root:not([data-contrast=high]) .memocard{border-width:1px;border-radius:1.1rem;background:var(--bg)}
+:root:not([data-contrast=high]) .memocard .tomorrow{background:var(--surface)}
+:root:not([data-contrast=high]) .wx{border-width:1px;border-radius:1.1rem;background:var(--bg);padding:.75rem 1rem}
+
+/* 하단 메뉴: 파란 블록 대신 연한 바탕 + 파란 글자 */
+:root:not([data-contrast=high]) .tabs{border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px}
+:root:not([data-contrast=high]) .tabs button{border-radius:.9rem;background:transparent;color:var(--muted)}
+:root:not([data-contrast=high]) .tabs button[aria-current=page]{background:var(--tint,var(--surface));color:var(--primary);font-weight:800}
