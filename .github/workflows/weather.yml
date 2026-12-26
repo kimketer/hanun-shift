@@ -1,0 +1,52 @@
+# gh-pages 브랜치의 .github/workflows/weather.yml 로 올린다(예약작업은 기본 브랜치에서만 돈다).
+name: weather
+on:
+  schedule:
+    # UTC. 한국 시각 06:25 · 12:25 · 18:25 · 23:25 (중기예보 06·18시 발표 뒤에 돈다)
+    - cron: '25 3,9,14,21 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'check = 키·중기예보 승인 확인만, run = 날씨 파일 만들기'
+        type: choice
+        options: [check, run]
+        default: check
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: weather
+  cancel-in-progress: false
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: fetch forecasts
+        # 키는 이 단계에만 준다. 값은 어디에도 찍지 않는다.
+        env:
+          KMA_SERVICE_KEY: ${{ secrets.KMA_SERVICE_KEY }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'run' }}
+        run: node weather-job/kma.mjs "$MODE"
+      - name: commit and publish
+        if: github.event_name == 'schedule' || inputs.mode == 'run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d weather ] || { echo "no weather files"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add weather
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -q -m "weather: forecast update"
+          git pull -q --rebase
+          git push -q
+          # 기본 토큰으로 올린 커밋은 Pages 를 다시 만들지 않으므로 직접 요청한다
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
