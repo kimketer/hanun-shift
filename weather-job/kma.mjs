@@ -26,12 +26,10 @@ export function shortBase(now = Date.now()) {
   return { base_date: ymd(d), base_time: `${String(h).padStart(2, '0')}00` };
 }
 
-/** 중기예보 발표 06·18시 */
+/** 중기예보는 2026-11-26 이후 하루 1번 18시 발표(data.go.kr 15059468). 18시 15분 전에는 전날 판을 쓴다. */
 export function midTm(now = Date.now()) {
   const d = new Date(kstNow(now).getTime() - 15 * 60_000);
-  const h = d.getUTCHours();
-  if (h >= 18) return `${ymd(d)}1800`;
-  if (h >= 6) return `${ymd(d)}0600`;
+  if (d.getUTCHours() >= 18) return `${ymd(d)}1800`;
   return `${ymd(new Date(d.getTime() - 24 * HOUR))}1800`;
 }
 
@@ -159,7 +157,7 @@ export function parseShort(items) {
   return { hours, extremes };
 }
 
-/** 중기 육상(land)·기온(ta) 한 건씩 → 날짜별 하루 값. 기온이 없는 날은 만들지 않는다. */
+/** 중기 육상(land)·기온(ta) 한 건씩 → 날짜별 하루 값. 기온이나 육상(날씨·비) 값이 없는 날은 만들지 않는다. */
 export function parseMid(land, ta, tmFc) {
   const base = dash(tmFc.slice(0, 8));
   const days = {};
@@ -169,6 +167,7 @@ export function parseMid(land, ta, tmFc) {
     if (min === null || max === null) continue;
     const words = [land?.[`wf${d}Am`], land?.[`wf${d}Pm`], land?.[`wf${d}`]].filter(Boolean).join(' ');
     const probs = [land?.[`rnSt${d}Am`], land?.[`rnSt${d}Pm`], land?.[`rnSt${d}`]].map(num).filter((v) => v !== null);
+    if (!words && probs.length === 0) continue; // 비 0%로 지어내지 않는다
     days[addDays(base, d)] = { max, min, feelsMax: max, feelsMin: min, rainProb: Math.max(0, ...probs), snow: /눈/.test(words) ? 1 : 0, wind: 0, sky: skyOfMid(words) };
   }
   return days;
@@ -192,25 +191,38 @@ function dayFromHours(list, extremes) {
   };
 }
 
+/** 이번에 못 만든 날은 지난 파일 값을 이만큼까지만 이어받는다(앱이 낡은 파일을 숨기는 기준과 같다) */
+const CARRY_MS = 24 * HOUR;
+
+/** 3시간 간격이라도 하루를 처음부터 끝까지 덮는가 */
+const spansDay = (hoursOfDay) => hoursOfDay.length >= 8 && Math.min(...hoursOfDay) <= 3 && Math.max(...hoursOfDay) >= 21;
+
 /** 지역 파일 한 개. prev(지난 파일)의 오늘 값은 이어받는다 — 새 발표에는 지나간 시각이 없다. */
 export function buildRegion(short, mid, prev, now = Date.now()) {
   const today = kstNow(now).toISOString().slice(0, 10);
   const kept = Object.fromEntries(Object.entries(prev?.hours ?? {}).filter(([k]) => k.startsWith(today)));
   const hours = { ...kept, ...short.hours };
   const byDate = {};
-  for (const [k, p] of Object.entries(hours)) (byDate[k.slice(0, 10)] ??= []).push(p);
-  const days = { ...mid };
+  const hoursOf = {};
+  for (const [k, p] of Object.entries(hours)) {
+    (byDate[k.slice(0, 10)] ??= []).push(p);
+    (hoursOf[k.slice(0, 10)] ??= []).push(Number(k.slice(11)));
+  }
+  const at = new Date(now).toISOString(); // 날마다 '언제 만든 값인지'를 남긴다
+  const carried = Object.entries(prev?.days ?? {}).filter(([date, d]) => date >= today && now - Date.parse(d.at) < CARRY_MS);
+  const days = Object.fromEntries(carried);
+  for (const [date, d] of Object.entries(mid)) days[date] = { ...d, at };
   for (const [date, list] of Object.entries(byDate)) {
     const e = short.extremes[date];
     const whole = (e?.TMN != null && e?.TMX != null) || list.length >= 18;
     const old = date === today ? prev?.days?.[date] : undefined;
-    // 끝날처럼 몇 시간만 있는 날은 중기예보 값을 쓴다
-    if (!whole && !old && date !== today) continue;
+    // 끝날처럼 몇 시간만 있는 날은 중기예보 값을 쓴다. 중기 값이 없는 날(4일 뒤)은 3시간 간격으로 하루가 다 있으면 쓴다
+    if (!whole && !old && date !== today && (mid[date] || !spansDay(hoursOf[date]))) continue;
     const d = dayFromHours(list, e);
-    days[date] = old ? { ...d, max: Math.max(d.max, old.max), min: Math.min(d.min, old.min), feelsMax: Math.max(d.feelsMax, old.feelsMax), feelsMin: Math.min(d.feelsMin, old.feelsMin) } : d;
+    days[date] = { ...(old ? { ...d, max: Math.max(d.max, old.max), min: Math.min(d.min, old.min), feelsMax: Math.max(d.feelsMax, old.feelsMax), feelsMin: Math.min(d.feelsMin, old.feelsMin) } : d), at };
   }
   for (const date of Object.keys(days)) if (date < today) delete days[date];
-  return { updated: new Date(now).toISOString(), source: '기상청', hours, days };
+  return { updated: at, source: '기상청', hours, days: Object.fromEntries(Object.entries(days).sort()) };
 }
 
 // ---- 기상청 호출 ----
@@ -312,6 +324,7 @@ export async function run(regions, key, out, { now = Date.now(), fetchFn = fetch
   }
   mkdirSync(out, { recursive: true });
   let written = 0;
+  const midMissing = new Set();
   for (const d of all) {
     const s = short.get(`${d.nx},${d.ny}`);
     if (!s) continue; // 지난 파일을 그대로 둔다(24시간이 넘으면 앱이 숨긴다)
@@ -323,11 +336,15 @@ export async function run(regions, key, out, { now = Date.now(), fetchFn = fetch
       prev = undefined;
     }
     const mid = parseMid(lands.get(d.mid[0]), tas.get(d.mid[1]), midTm(now));
+    if (Object.keys(mid).length === 0) midMissing.add(d.mid.join('/'));
     writeFileSync(file, `${JSON.stringify(buildRegion(s, mid, prev, now))}\n`);
     written++;
   }
   log(`파일 ${written}/${all.length}개`);
-  return true;
+  // 받은 것은 올리되, 빠진 것이 있으면 실패로 끝낸다(GitHub 가 메일로 알린다)
+  if (midMissing.size) log(`실패: 중기예보를 못 만든 구역 ${[...midMissing].join(', ')}`);
+  if (written < all.length) log(`실패: 단기예보를 못 받은 지역 ${all.length - written}곳`);
+  return midMissing.size === 0 && written === all.length;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
