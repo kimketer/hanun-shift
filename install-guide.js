@@ -1,4 +1,4 @@
-/* 근무첵 설치 안내 (install-guide.js) — 2026-12-28
+/* 근무첵 설치 안내 (install-guide.js) — 2026-12-28, 12-29 고침(네이버 등 앱 안 화면에서 크롬·사파리로 열기)
    하는 일
    1) 폰과 브라우저를 알아보고, 그 폰에 맞는 설치 순서를 그림과 함께 보여 준다(한국어·中文·English).
    2) 설치가 됐는지(홈 화면 앱으로 열렸는지) 바로 알 수 있는 표시를 보여 준다.
@@ -28,7 +28,9 @@
     if (/MicroMessenger/i.test(ua)) e.inapp = 'wechat';
     else if (/KAKAOTALK/i.test(ua)) e.inapp = 'kakao';
     else if (/\bLine\//i.test(ua)) e.inapp = 'line';
-    else if (/NAVER\(inapp|DaumApps|Instagram|FBAN|FBAV|FB_IAB|band\/|everytimeApp|QQ\/|DingTalk|Weibo|TikTok|musical_ly|BytedanceWebview/i.test(ua)) e.inapp = 'other';
+    else if (/NAVER\(inapp|NAVER\(higgs/i.test(ua)) e.inapp = 'naver';
+    else if (/DaumApps|Instagram|FBAN|FBAV|FB_IAB|Barcelona|band\/|everytimeApp|QQ\/|DingTalk|Weibo|TikTok|musical_ly|trill|BytedanceWebview|Zalo|Snapchat|Twitter|KAKAOSTORY|\(inapp/i.test(ua)) e.inapp = 'other';
+    else if (iOS && /GSA\//i.test(ua)) e.inapp = 'other';
     else if (iOS && /AppleWebKit/i.test(ua) && !/Safari\//i.test(ua)) e.inapp = 'other';
     else if (e.os === 'android' && /; wv\)/i.test(ua)) e.inapp = 'other';
     if (/OpenHarmony|ArkWeb/i.test(ua)) e.hmNext = true;
@@ -48,6 +50,7 @@
       else if (/Firefox|EdgA|OPR\/|Whale|NAVER/i.test(ua)) e.browser = 'other';
       else if (/Chrome\//i.test(ua)) e.browser = 'chrome';
     }
+    e.samsung = e.os === 'android' && /SAMSUNG|\bSM-[A-Z]\d|SamsungBrowser/i.test(ua);
     return e;
   }
   var ENV = detect(N.userAgent);
@@ -95,11 +98,17 @@
       now: '지금 설치하기', now_d: '이 버튼을 누르고 “설치”를 누르면 끝나요.',
       done_t: '설치했어요', done_d: '홈 화면(또는 앱 목록)에서 근무첵 아이콘을 찾아 여세요.',
       copy: '주소 복사', copied: '복사했어요. 브라우저 주소 칸에 붙여 넣으세요.', copyfail: '복사하지 못했어요. 아래 주소를 길게 눌러 복사하세요.',
-      open_safari: '사파리로 열기', open_browser: '다른 브라우저로 열기', open_chrome: '크롬으로 열기',
+      open_safari: '사파리로 열기', open_browser: '다른 브라우저로 열기', open_chrome: '크롬으로 열기', open_samsung: '삼성 인터넷으로 열기', open_default: '기본 브라우저로 열기',
       open_fail: '안 열리면 아래 순서대로 하거나, 주소를 복사해 브라우저에 붙여 넣으세요.',
       in_t: '여기서는 설치가 안 돼요', in_kakao: '카카오톡 안의 화면이에요. 사파리나 크롬 같은 브라우저로 열어야 설치할 수 있어요.',
       in_wechat: '위챗 안의 화면이에요. 오른쪽 위 “···” → “브라우저에서 열기(在浏览器打开)”를 누르세요.',
       in_other: '다른 앱 안의 화면이에요. 사파리나 크롬 같은 브라우저로 열어야 설치할 수 있어요.',
+      in_naver: '네이버 앱 안의 화면이에요. 크롬이나 사파리 같은 브라우저로 열어야 설치할 수 있어요.',
+      in_and_naver: '버튼이 안 되면: 네이버 화면 아래(또는 위)의 메뉴(≡, ⋮) → “다른 브라우저로 열기”나 “기본 브라우저로 열기”',
+      in_ios_naver: '버튼이 안 되면: 네이버 화면 아래의 메뉴(≡, ···)나 공유 버튼 → “Safari로 열기”',
+      in_and_paste: '그래도 안 되면 “주소 복사”를 누르고, 크롬 앱을 열어 주소 칸에 붙여 넣으세요.',
+      in_ios_paste: '그래도 안 되면 “주소 복사”를 누르고, 사파리 앱을 열어 주소 칸에 붙여 넣으세요.',
+      g_other: '이 브라우저에서 “홈 화면에 추가”가 안 보이면 크롬으로 열어 주세요.',
       in_ios_steps: '오른쪽 아래(또는 위)의 공유·메뉴 버튼 → “Safari로 열기”',
       in_and_steps: '오른쪽 위(또는 아래) “⋮ / ≡” → “다른 브라우저로 열기”',
       i1_new: '사파리 주소 칸 옆의 “···”를 누르고 “공유”를 누르세요.',
@@ -144,11 +153,17 @@
       now: '立即安装', now_d: '点这个按钮，再点“安装”就完成了。',
       done_t: '安装好了', done_d: '请在主屏幕（或应用列表）找到“근무첵”图标并打开。',
       copy: '复制网址', copied: '已复制。请粘贴到浏览器的地址栏。', copyfail: '复制失败。请长按下面的网址复制。',
-      open_safari: '用 Safari 打开', open_browser: '用其他浏览器打开', open_chrome: '用 Chrome 打开',
+      open_safari: '用 Safari 打开', open_browser: '用其他浏览器打开', open_chrome: '用 Chrome 打开', open_samsung: '用三星浏览器打开', open_default: '用默认浏览器打开',
       open_fail: '如果打不开，请按下面的步骤操作，或复制网址后粘贴到浏览器。',
       in_t: '在这里无法安装', in_kakao: '现在是 KakaoTalk 里的页面。要用 Safari、Chrome 等浏览器打开才能安装。',
       in_wechat: '现在是微信里的页面。请点右上角“···” → “在浏览器打开”。',
       in_other: '现在是其他 App 里的页面。要用 Safari、Chrome 等浏览器打开才能安装。',
+      in_naver: '现在是 NAVER App 里的页面。要用 Chrome、Safari 等浏览器打开才能安装。',
+      in_and_naver: '按钮没反应时：点 NAVER 页面下方（或上方）的菜单（≡、⋮）→ “用其他浏览器打开”或“用默认浏览器打开”',
+      in_ios_naver: '按钮没反应时：点 NAVER 页面下方的菜单（≡、···）或分享按钮 → “在 Safari 中打开”',
+      in_and_paste: '还是不行的话，点“复制网址”，再打开 Chrome，把网址粘贴到地址栏。',
+      in_ios_paste: '还是不行的话，点“复制网址”，再打开 Safari，把网址粘贴到地址栏。',
+      g_other: '如果这个浏览器里没有“添加到主屏幕”，请用 Chrome 打开。',
       in_ios_steps: '点右下角（或上方）的分享/菜单按钮 → “在 Safari 中打开”',
       in_and_steps: '点右上角（或下方）“⋮ / ≡” → “用其他浏览器打开”',
       i1_new: '点 Safari 地址栏旁边的“···”，再点“共享”。',
@@ -193,11 +208,17 @@
       now: 'Install now', now_d: 'Tap this button, then tap “Install”.',
       done_t: 'Installed', done_d: 'Find the 근무첵 icon on your Home Screen (or app list) and open it.',
       copy: 'Copy address', copied: 'Copied. Paste it into your browser’s address bar.', copyfail: 'Could not copy. Press and hold the address below to copy it.',
-      open_safari: 'Open in Safari', open_browser: 'Open in another browser', open_chrome: 'Open in Chrome',
+      open_safari: 'Open in Safari', open_browser: 'Open in another browser', open_chrome: 'Open in Chrome', open_samsung: 'Open in Samsung Internet', open_default: 'Open in default browser',
       open_fail: 'If nothing opens, follow the steps below, or copy the address and paste it into your browser.',
       in_t: 'You can’t install from here', in_kakao: 'This is a page inside KakaoTalk. Open it in a browser such as Safari or Chrome to install.',
       in_wechat: 'This is a page inside WeChat. Tap “···” at the top right → “Open in Browser” (在浏览器打开).',
       in_other: 'This is a page inside another app. Open it in a browser such as Safari or Chrome to install.',
+      in_naver: 'This is a page inside the NAVER app. Open it in a browser such as Chrome or Safari to install.',
+      in_and_naver: 'If the button does nothing: tap the menu (≡, ⋮) at the bottom (or top) of the NAVER screen → “Open in other browser” or “Open in default browser”',
+      in_ios_naver: 'If the button does nothing: tap the menu (≡, ···) or the share button at the bottom of the NAVER screen → “Open in Safari”',
+      in_and_paste: 'If that still fails, tap “Copy address”, open the Chrome app and paste it into the address bar.',
+      in_ios_paste: 'If that still fails, tap “Copy address”, open the Safari app and paste it into the address bar.',
+      g_other: 'If this browser has no “Add to Home screen”, open the page in Chrome.',
       in_ios_steps: 'Tap the share or menu button at the bottom right (or top) → “Open in Safari”',
       in_and_steps: 'Tap “⋮ / ≡” at the top right (or bottom) → “Open in other browser”',
       i1_new: 'Tap “···” next to Safari’s address bar, then tap “Share”.',
@@ -310,7 +331,9 @@
     var u = shareUrl();
     if (kind === 'kakao') return 'kakaotalk://web/openExternal?url=' + encodeURIComponent(u);
     if (kind === 'line') return u + '&openExternalBrowser=1';
-    if (kind === 'chrome') return 'intent://' + u.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+    if (kind === 'chrome') return 'intent://' + u.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.chrome;end';
+    if (kind === 'samsung') return 'intent://' + u.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;package=com.sec.android.app.sbrowser;end';
+    if (kind === 'ioschrome') return 'googlechromes://' + u.replace(/^https?:\/\//, '');
     if (ENV.os === 'ios') return 'x-safari-' + u;
     return 'intent://' + u.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
   }
@@ -344,13 +367,24 @@
   var curTab = null;
 
   function inappBlock() {
-    var b = el('div', 'ig-inapp'), acts = [];
+    var b = el('div', 'ig-inapp'), acts = [], k = ENV.inapp, and = ENV.os === 'android';
     b.appendChild(el('strong', 'ig-inapp-t', t('in_t')));
-    b.appendChild(el('p', '', t(ENV.inapp === 'kakao' ? 'in_kakao' : ENV.inapp === 'wechat' ? 'in_wechat' : 'in_other')));
-    if (ENV.inapp !== 'wechat') acts.push([t(ENV.os === 'ios' ? 'open_safari' : 'open_browser'), 'primary', function (o) { goOut(ENV.inapp === 'kakao' ? 'kakao' : ENV.inapp === 'line' ? 'line' : 'out', o); }]);
+    b.appendChild(el('p', '', t(k === 'kakao' ? 'in_kakao' : k === 'wechat' ? 'in_wechat' : k === 'naver' ? 'in_naver' : 'in_other')));
+    if (k !== 'wechat') {
+      if (and) {
+        /* 기본 브라우저가 네이버 앱 같은 것이면 "기본 브라우저로 열기"는 제자리로 돌아오므로 크롬을 콕 집어 연다 */
+        acts.push([t('open_chrome'), 'primary', function (o) { goOut('chrome', o); }]);
+        if (ENV.samsung) acts.push([t('open_samsung'), '', function (o) { goOut('samsung', o); }]);
+        if (k === 'kakao' || k === 'line') acts.push([t('open_default'), '', function (o) { goOut(k, o); }]);
+      } else {
+        acts.push([t('open_safari'), 'primary', function (o) { goOut(k === 'kakao' ? 'kakao' : k === 'line' ? 'line' : 'out', o); }]);
+        if (k !== 'kakao' && k !== 'line') acts.push([t('open_chrome'), '', function (o) { goOut('ioschrome', o); }]);
+      }
+    }
     acts.push([t('copy'), '', copyAddr]);
     b.appendChild(actions(acts));
-    if (ENV.inapp !== 'wechat') b.appendChild(el('p', 'ig-small', t(ENV.os === 'ios' ? 'in_ios_steps' : 'in_and_steps')));
+    if (k !== 'wechat') b.appendChild(el('p', 'ig-small', t(and ? (k === 'naver' ? 'in_and_naver' : 'in_and_steps') : (k === 'naver' ? 'in_ios_naver' : 'in_ios_steps'))));
+    if (k !== 'wechat') b.appendChild(el('p', 'ig-small', t(and ? 'in_and_paste' : 'in_ios_paste')));
     b.appendChild(pic('inapp'));
     return b;
   }
@@ -369,6 +403,7 @@
       add(step(2, t('i2'), 'iosSheet')); add(step(3, t('i3'), 'iosAdd')); add(step(4, t('i4'), 'home'));
       add(note(t('i_data'), 'ig-warn'));
     } else if (tab === 'galaxy') {
+      if (here && ENV.os === 'android' && !ENV.inapp && ENV.browser !== 'chrome' && ENV.browser !== 'samsung' && !promptEvt) { add(note(t('g_other'), 'ig-lead')); add(actions([[t('open_chrome'), 'primary', function (o) { goOut('chrome', o); }], [t('copy'), '', copyAddr]])); }
       add(step(1, t('g1'), 'andMenu')); add(step(2, t('g2'))); add(step(3, t('g3'), 'home'));
       add(note(t('g_sam'))); add(pic('samsung'));
     } else if (tab === 'xiaomi') {
